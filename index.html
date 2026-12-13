@@ -129,6 +129,8 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
       <p>この端末で判定と進行をします。ボタンにはなりません。全員のルールとガチャの中身が見えます。</p>
       <div class="row"><span>ルールの見せ方</span><div class="seg" id="lSecret"><button type="button" data-v="1" aria-pressed="true">秘密</button><button type="button" data-v="0" aria-pressed="false">公開</button></div></div>
       <p class="hint" id="lSecretHint"></p>
+      <div class="row"><span>自分の得点</span><div class="seg" id="lHide"><button type="button" data-v="1" aria-pressed="true">本人に見せない</button><button type="button" data-v="0" aria-pressed="false">見せる</button></div></div>
+      <p class="hint">「本人に見せない」：プレイヤーのスマホでは自分の得点が「？」になります。ほかの人の得点は見えます。部屋主には全員分が見えます。</p>
       <div class="row"><span>形式</span><div class="seg" id="lFmt"><button type="button" data-v="normal" aria-pressed="true">通常</button><button type="button" data-v="board" aria-pressed="false">早押しボード</button></div></div>
       <button class="big" id="hostNew">部屋をつくる</button>
       <button type="button" class="ghost" id="hostResume" hidden>前回の部屋 <span></span> を再開</button>
@@ -299,6 +301,8 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
       <div class="row"><span>形式</span><div class="seg" id="sFmt"><button data-v="normal">通常</button><button data-v="board">早押しボード</button></div></div>
       <p class="hint">早押しボード：誰かが押した時点で全員のボタンが止まり、全員が自分のスマホで答えを入力して LOCK。部屋主が○×を付けて「正誤判定確定」。誰も押していなくても、部屋主が「ボード回答」を押せば全員が回答できます（このときは全員が「押していない人」の扱い）。押した人は正解で3パーツ（1つはR以上確定）・不正解で−1点と1パーツ、押していない人は正解で2パーツ・不正解で1パーツ。答えを LOCK しなかった人も不正解の扱いです（休み中・ボード回答権なし・接続が切れている人は除く）。</p>
       <div class="row"><span>ルールの見せ方</span><div class="seg" id="sSecret"><button data-v="1">秘密（部屋主だけ）</button><button data-v="0">公開（全員）</button></div></div>
+      <div class="row"><span>自分の得点</span><div class="seg" id="sHide"><button data-v="1">本人に見せない</button><button data-v="0">見せる</button></div></div>
+      <p class="hint">「本人に見せない」：プレイヤーのスマホでは自分の得点が「？」になり、自分の得点が変わった知らせも出ません。ほかの人の得点は見えます。</p>
     </div>
     <div class="box" id="sBase">
       <p class="sec">点数とペナルティ（全員）</p>
@@ -365,7 +369,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 <div class="sheet hide" id="xsheet" role="dialog" aria-modal="true" aria-labelledby="xTitle">
   <div class="panel">
     <h2 id="xTitle">できごとを記録</h2>
-    <p class="hint">実際に起きたことを記録すると、「スクワット30回で」「ノニで」「応援で」の行動札を持つルールが発動します。行動を選んでから、した人をタップしてください。ノニは飲んだ人のノニが1減ります。</p>
+    <p class="hint">実際に起きたことを記録すると、「スクワット30回で」「腕立て伏せ10回で」「ノニで」「応援で」の行動札を持つルールが発動します。行動を選んでから、した人をタップしてください。ノニは飲んだ人のノニが1減ります。</p>
     <div class="seg" id="xAct" role="group" aria-label="できごと"></div>
     <div class="xwho" id="xWho"></div>
     <p class="hint" id="xMsg" aria-live="polite"></p>
@@ -452,7 +456,7 @@ pre{margin:0;background:var(--card);border-radius:12px;padding:12px;overflow-x:a
       <p>記号は <code>+ - * / % ^ ( )</code> と <code>√</code>（例 <code>√x</code>）。サイコロは <code>1d6</code>（6面を1回）・<code>2d4</code>（4面を2回の合計）。関数は <code>claude()</code>（Claude が言った適当な数）<code>sin cos tan log</code>（自然対数）<code>reru</code>（0未満は0）<code>log10 sqrt exp rad</code>（度→ラジアン）<code>deg min max abs floor ceil round rand(最小,最大)</code>。結果は小数のまま残ります（0.1 単位などもそのまま）。計算できない結果（0 以下の log、負の数の √ など）のときは値が変わりません。例：<code>x+0.1</code>、<code>x+1d6</code>、<code>log(x)</code>、<code>sin(rad(x))</code>。</p>
       <h3>実際の行動（できごと）</h3>
       <ul>
-        <li>行動の <code>squat</code>（スクワット30回で）、<code>noni</code>（ノニで）、<code>cheer</code>（応援で）は、部屋主が判定バーの「できごと」で記録したときに発動します。プレイヤーのほか「司会」「観客」も行動した人として選べます。</li>
+        <li>行動の <code>squat</code>（スクワット30回で）、<code>pushup</code>（腕立て伏せ10回で）、<code>noni</code>（ノニで）、<code>cheer</code>（応援で）は、部屋主が判定バーの「できごと」で記録したときに発動します。プレイヤーのほか「司会」「観客」も行動した人として選べます。</li>
         <li>「ノニを飲んだ」を記録すると、その人のノニが1減ってからルールが発動します。</li>
       </ul>
       <h3>名詞と形容詞の補足</h3>
@@ -513,8 +517,8 @@ const SLOTS=['adj','act','adj','noun','var'],SLOTNO=['1枚目','2枚目','3枚�
 const WHO1={self:'自分が',others:'自分以外の人が',all:'誰かが',top:'1位の人が',bottom:'最下位の人が',next:'左隣の人が',prev:'右隣の人が',both:'両隣の人が',random:'誰かが',actor:'誰かが',host:'司会が',aud:'観客の誰かが'};
 const WHO3={self:'自分',others:'相手',all:'全員',top:'1位の人',bottom:'最下位の人',next:'左隣の人',prev:'右隣の人',both:'両隣の人',random:'ランダムな1人',actor:'その人',host:'司会',aud:'観客'};
 const WHO3L={others:'その相手（自分が行動したときは自分以外の全員）',top:'1位の人（同点なら全員）',bottom:'最下位の人（同点なら全員）',next:'左隣の人（プレイヤーナンバー＋1。最後の番号の左隣は1番）',prev:'右隣の人（プレイヤーナンバー−1。1番の右隣は最後の番号）',both:'両隣の2人（ナンバー＋1と−1の人）',random:'毎回ランダムに選んだ1人',actor:'行動した本人',host:'司会（部屋主）',aud:'観客（どの観客にするかはルールの持ち主が決める）'};
-const ON={correct:'正解した',wrong:'誤答した',buzz:'ボタンを押した',pass:'押さずに問題が終わった',squat:'スクワットを30回した',noni:'ノニを飲んだ',cheer:'応援した'};
-const MANUAL=['squat','noni','cheer'],XL={squat:'スクワット30回',noni:'ノニを飲んだ',cheer:'応援した'};
+const ON={correct:'正解した',wrong:'誤答した',buzz:'ボタンを押した',pass:'押さずに問題が終わった',squat:'スクワットを30回した',pushup:'腕立て伏せを10回した',noni:'ノニを飲んだ',cheer:'応援した'};
+const MANUAL=['squat','pushup','noni','cheer'],XL={squat:'スクワット30回',pushup:'腕立て伏せ10回',noni:'ノニを飲んだ',cheer:'応援した'};
 const STAT={score:'得点',noni:'ノニ',happy:'嬉しい度',xmas:'クリスマスの飾り',parts:'パーツ',board:'ボード回答権',draws:'ガチャ回数',rest:'休み'};
 const STATD={score:'得点',noni:'ノニの杯数（「できごと」でノニを飲むと1減る）',happy:'嬉しい度（得点とは別の数値）',xmas:'クリスマスの飾りの数（得点とは別の数値）',parts:'もらえるパーツの数（1以上になると、その数のパーツが同時に出るガチャ1回に変わる。1回で最大5つ）',board:'ボード回答権（1以上ならボード形式で回答できる。最初は1）',draws:'まだ引いていないガチャの回数（問題の終わりに引く。最大10）',rest:'次の問題から押せない問題数（最大20）'};
 const SLIM={score:[-99999,99999],noni:[0,999],happy:[-99999,99999],xmas:[0,99999],parts:[0,50],board:[0,99],draws:[0,10],rest:[0,20]},SKEYS=Object.keys(SLIM);
@@ -595,13 +599,13 @@ function texML(src){
 }
 /* ---- 標準ガチャ ---- */
 const P_=(id,type,label,k,v,weight,desc,rarity)=>{const o={id,type,label};o[k]=v;o.weight=weight;if(desc)o.desc=desc;if(rarity)o.rarity=rarity;return o};
-const DEF={name:'標準ガチャ',v:6,pullsOnCorrect:1,partsPerPull:2,start:['self','correct','self','score','plus1'],parts:[
+const DEF={name:'標準ガチャ',v:7,pullsOnCorrect:1,partsPerPull:2,start:['self','correct','self','score','plus1'],parts:[
   P_('self','形容詞','自分の','who','self',8),P_('others','形容詞','相手の','who','others',8),P_('all','形容詞','全員の','who','all',4),
   P_('top','形容詞','1位の','who','top',4),P_('bottom','形容詞','最下位の','who','bottom',4),P_('random','形容詞','誰かの','who','random',2),
   P_('host','形容詞','司会の','who','host',6,'',"N"),P_('right','形容詞','右隣の','who','prev',6,'',"N"),P_('left','形容詞','左隣の','who','next',6,'',"N"),
   P_('both','形容詞','両隣の','who','both',3,'',"R"),P_('aud','形容詞','任意の観客の','who','aud',1,'',"SR"),
   P_('correct','行動','正解で','on','correct',8),P_('wrong','行動','誤答で','on','wrong',7),P_('buzz','行動','早押しで','on','buzz',5),
-  P_('pass','行動','スルーで','on','pass',4),P_('squat','行動','スクワット30回で','on','squat',3,'',"R"),
+  P_('pass','行動','スルーで','on','pass',4),P_('squat','行動','スクワット30回で','on','squat',3,'',"R"),P_('pushup','行動','腕立て伏せ10回で','on','pushup',3,'',"R"),
   P_('act_noni','行動','ノニで','on','noni',1,'',"SR"),P_('cheer','行動','応援で','on','cheer',1,'',"SR"),
   P_('score','名詞','得点','stat','score',10),P_('parts','名詞','パーツ','stat','parts',3,'',"R"),P_('noun_noni','名詞','ノニ','stat','noni',1,'',"SR"),
   P_('board','名詞','ボード回答権','stat','board',1,'',"SR"),P_('happy','名詞','嬉しい度','stat','happy',3,'',"R"),
@@ -619,9 +623,11 @@ const DEF={name:'標準ガチャ',v:6,pullsOnCorrect:1,partsPerPull:2,start:['se
   P_('d6m','変数','−1d6','expr','x-1d6',3,'6面サイコロを1回振った目を引く',"R"),P_('d8m','変数','−1d8','expr','x-1d8',3,'8面サイコロを1回振った目を引く',"R"),
   P_('ptop','変数','＋トップの点数','expr','x+top',1,'トップ（いちばん点数が高い人）の今の点数を足す',"SR"),P_('mtop','変数','−トップの点数','expr','x-top',1,'トップ（いちばん点数が高い人）の今の点数を引く',"SR"),
   P_('pbot','変数','＋最下位の点数','expr','x+bottom',1,'最下位（いちばん点数が低い人）の今の点数を足す',"SR"),P_('mbot','変数','−最下位の点数','expr','x-bottom',1,'最下位（いちばん点数が低い人）の今の点数を引く',"SR"),
-  Object.assign(P_('integ','変数','×∫（定積分）','expr','x*(ln(3)/4+pi/(4*sqrt(3)))',0.5,'この定積分の値を掛ける',"SSR"),{math:'\\times\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}}\\frac{8\\cos x\\{e^{x}(\\sin^{2}x-x)+\\cos^{2}x-x\\}}{(\\cos 4x-8\\cos 2x+15)(e^{x}+1)}\\,dx'})
+  Object.assign(P_('integ','変数','×∫（定積分）','expr','x*(ln(3)/4+pi/(4*sqrt(3)))',0.5,'この定積分の値を掛ける',"SSR"),{math:'\\times\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}}\\frac{8\\cos x\\{e^{x}(\\sin^{2}x-x)+\\cos^{2}x-x\\}}{(\\cos 4x-8\\cos 2x+15)(e^{x}+1)}\\,dx'}),
+  Object.assign(P_('koro','変数','＋ころっけじゃむの身長','expr','x+1.69',3,'ころっけじゃむの身長を足す',"R"),{hide:true}),
+  Object.assign(P_('janken','変数','＋フランスのじゃんけんの手の種類','expr','x+4',3,'フランスのじゃんけんの手の種類の数を足す',"R"),{hide:true})
 ]};
-const OLDDEF=['self,others,all,top,bottom,random,host,right,left,both,aud,correct,wrong,buzz,pass,squat,act_noni,cheer,score,parts,noun_noni,board,happy,plus1,plus2,plus3,minus1,minus2,double,half,neg,zero,people,plus01,minus01,d6,d4,log,sin,sinrad,sqrt,reru,claude,xmas','self,others,all,top,bottom,random,host,right,left,both,aud,correct,wrong,buzz,pass,squat,act_noni,cheer,score,parts,noun_noni,board,happy,plus1,plus2,plus3,minus1,minus2,double,half,neg,zero,people,plus01,minus01,d6,d4,log,sin,sinrad,sqrt,reru','self,others,all,top,bottom,random,host,right,left,both,aud,correct,wrong,buzz,pass,squat,act_noni,cheer,score,parts,noun_noni,board,happy,plus1,plus2,plus3,minus1,minus2,double,half,neg,zero,people,plus01,minus01,d6,d4,log,sin,sinrad,sqrt,reru','self,others,all,top,bottom,random,host,right,left,both,aud,correct,wrong,buzz,pass,squat,act_noni,cheer,score,parts,noun_noni,board,happy,plus1,plus2,plus3,minus1,minus2,double,half,neg,zero,people,plus01,minus01,d6,d4,log,sin,sinrad,sqrt','self,others,all,top,bottom,next,random,correct,wrong,buzz,pass,score,draws,rest,plus1,plus2,plus3,minus1,minus2,double,half,neg,zero,dice,people','self,others,all,top,bottom,next,random,correct,wrong,buzz,pass,draw,score,draws,rest,plus1,plus2,plus3,minus1,minus2,double,half,neg,zero,dice,people'].map(x=>x.split(',').sort().join(','));
+const OLDDEF=['self,others,all,top,bottom,random,host,right,left,both,aud,correct,wrong,buzz,pass,squat,act_noni,cheer,score,parts,noun_noni,board,happy,plus1,plus2,plus3,minus1,minus2,double,half,neg,zero,people,plus01,minus01,d6,d4,log,sin,sinrad,sqrt,reru,claude,xmas,d6m,d8m,ptop,mtop,pbot,mbot,integ','self,others,all,top,bottom,random,host,right,left,both,aud,correct,wrong,buzz,pass,squat,act_noni,cheer,score,parts,noun_noni,board,happy,plus1,plus2,plus3,minus1,minus2,double,half,neg,zero,people,plus01,minus01,d6,d4,log,sin,sinrad,sqrt,reru,claude,xmas','self,others,all,top,bottom,random,host,right,left,both,aud,correct,wrong,buzz,pass,squat,act_noni,cheer,score,parts,noun_noni,board,happy,plus1,plus2,plus3,minus1,minus2,double,half,neg,zero,people,plus01,minus01,d6,d4,log,sin,sinrad,sqrt,reru','self,others,all,top,bottom,random,host,right,left,both,aud,correct,wrong,buzz,pass,squat,act_noni,cheer,score,parts,noun_noni,board,happy,plus1,plus2,plus3,minus1,minus2,double,half,neg,zero,people,plus01,minus01,d6,d4,log,sin,sinrad,sqrt,reru','self,others,all,top,bottom,random,host,right,left,both,aud,correct,wrong,buzz,pass,squat,act_noni,cheer,score,parts,noun_noni,board,happy,plus1,plus2,plus3,minus1,minus2,double,half,neg,zero,people,plus01,minus01,d6,d4,log,sin,sinrad,sqrt','self,others,all,top,bottom,next,random,correct,wrong,buzz,pass,score,draws,rest,plus1,plus2,plus3,minus1,minus2,double,half,neg,zero,dice,people','self,others,all,top,bottom,next,random,correct,wrong,buzz,pass,draw,score,draws,rest,plus1,plus2,plus3,minus1,minus2,double,half,neg,zero,dice,people'].map(x=>x.split(',').sort().join(','));
 function normPool(o){
   if(!o||typeof o!=='object'||Array.isArray(o))throw Error('いちばん外側は { … } の形にしてください');
   if(!Array.isArray(o.parts))throw Error('"parts" に [ … ] でパーツを並べてください');
@@ -640,6 +646,7 @@ function normPool(o){
     if(type==='noun'){if(!has(STAT,p.stat)){warns.push(`${at}（${label}）: stat は ${Object.keys(STAT).join(' / ')}`);return}q.stat=p.stat}
     if(type==='var'){const ex=String(p.expr==null?'':p.expr).slice(0,80);try{compile(ex)}catch(e){warns.push(`${at}（${label}）: expr「${ex}」${e.message}`);return}q.expr=ex}
     const d=clean(p.desc,80);if(d)q.desc=d;
+    if(type==='var'&&p.hide===true)q.hide=true;
     if(p.math!=null&&String(p.math).trim()){const mt=String(p.math).slice(0,400);if(texML(mt))q.math=mt;else warns.push(`${at}（${label}）: math の式を表示できないので、label で表示します`)}
     const rr=String(p.rarity||'').toUpperCase();if(['N','R','SR','SSR'].includes(rr))q.rarity=rr;
     ids.add(id);parts.push(q);
@@ -662,7 +669,7 @@ const RC={N:'#8a8f98',R:'#2563eb',SR:'#8b5cf6',SSR:'#d99a00'},RANK={N:0,R:1,SR:2
 function rarOf(p){if(p.rarity)return p.rarity;const tot=POOL.parts.reduce((a,x)=>a+x.weight,0),r=p.weight/tot;return r>=.05?'N':r>=.025?'R':r>=.01?'SR':'SSR'}
 const copyPart=p=>{const o=Object.assign({},p);delete o.weight;delete o.rar;return o};
 function startRule(){const ps=POOL.start?POOL.start.map((id,k)=>POOL.parts.find(p=>p.id===id&&p.type===SLOTS[k])):[];return(ps.length===5&&ps.every(Boolean)?ps:BASE).map(copyPart)}
-function exportPool(){return{name:POOL.name,...(POOL.v?{v:POOL.v}:{}),pullsOnCorrect:POOL.pulls,partsPerPull:POOL.per,...(POOL.start?{start:POOL.start}:{}),parts:POOL.parts.map(p=>{const o={id:p.id,type:TY[p.type][0],label:p.label};['who','on','stat','expr'].forEach(k=>{if(p[k]!=null)o[k]=p[k]});o.weight=p.weight;if(p.desc)o.desc=p.desc;if(p.math)o.math=p.math;if(p.rarity)o.rarity=p.rarity;return o})}}
+function exportPool(){return{name:POOL.name,...(POOL.v?{v:POOL.v}:{}),pullsOnCorrect:POOL.pulls,partsPerPull:POOL.per,...(POOL.start?{start:POOL.start}:{}),parts:POOL.parts.map(p=>{const o={id:p.id,type:TY[p.type][0],label:p.label};['who','on','stat','expr'].forEach(k=>{if(p[k]!=null)o[k]=p[k]});o.weight=p.weight;if(p.desc)o.desc=p.desc;if(p.math)o.math=p.math;if(p.hide)o.hide=true;if(p.rarity)o.rarity=p.rarity;return o})}}
 
 /* ---- 設定と状態 ---- */
 const S=Object.assign({sound:true,cnt:4,names:[],broker:'0',url:''},st.get('set',{}));
@@ -671,7 +678,7 @@ S.broker=['0','1','9'].includes(String(S.broker))?String(S.broker):'0';S.url=Str
 const saveS=()=>st.set('set',S);
 const MAXP=16;
 let lobFmt='normal';
-let mode='local',H=null,P=null,V=null,ME=null,MQ=null,hist=[],EFF=[],last=null,gs=null,gSkip=new Set(),lobbyErr='',lobSecret=true,jc=0;
+let mode='local',H=null,P=null,V=null,ME=null,MQ=null,hist=[],EFF=[],last=null,gs=null,gSkip=new Set(),lobbyErr='',lobSecret=true,lobHide=true,jc=0;
 const N=()=>mode==='host'?G.P.length:S.cnt;
 const nm=i=>i===-1?'司会':i===-2?'観客':mode==='host'?((G.P[i]&&G.P[i].nm)||'?'):(S.names[i]||COL[i][0]);
 const cl=i=>{const c=mode==='host'?(G.P[i]?G.P[i].c:0):i;return c>=0&&c<6?c|0:0};
@@ -713,7 +720,7 @@ let G=LG;
 let LOG=(st.get('log',[])||[]).filter(e=>e&&typeof e.t==='string').slice(0,300);
 function addLog(t){LOG.unshift({q:G.q,t});if(LOG.length>300)LOG.length=300;st.set('log',LOG)}
 const snap=()=>{hist.push(JSON.stringify(G));if(hist.length>80)hist.shift()};
-function save(){if(mode==='local')st.set('game',G);else if(mode==='host'&&H)st.set('host',{code:H.code,secret:H.secret,jwk:H.jwk,pub:H.pub,ev:H.ev,g:G})}
+function save(){if(mode==='local')st.set('game',G);else if(mode==='host'&&H)st.set('host',{code:H.code,secret:H.secret,hide:H.hide,jwk:H.jwk,pub:H.pub,ev:H.ev,g:G})}
 function changed(init){settleParts();save();paint(init);if(mode==='host')sync()}
 function settleParts(){if(!playing())return;range(N()).forEach(i=>{const p=G.P[i];while(p&&p.parts>=1&&p.tix.length<10){const k=Math.min(5,Math.floor(p.parts));p.tix.push({n:k,r:0});p.parts=clampS('parts',p.parts-k);addLog(`${nm(i)}のパーツ ${k}つ → ${k}つ同時に出るガチャ1回に`)}})}
 function recordEvent(ev,X){
@@ -743,7 +750,7 @@ function fitMaths(){for(const m of document.querySelectorAll('.ch.m>math')){cons
 let fitQ=0;const qFit=()=>{if(!fitQ)fitQ=requestAnimationFrame(()=>{fitQ=0;fitMaths()})};
 const ruleText=r=>r.map(p=>p.label).join(' ');
 const readRule=r=>`${WHO1[r[0].who]}${ON[r[1].on]}とき、${WHO3[r[2].who]}の${STAT[r[3].stat]}を ${r[4].label}`;
-function meaning(p){const m=p.type==='adj'?`1枚目なら「${WHO1[p.who]}〜したとき」、3枚目なら「${WHO3L[p.who]||WHO3[p.who]}の〜を」`:p.type==='act'?`「〜が${ON[p.on]}とき」`+(MANUAL.includes(p.on)?'（部屋主が「できごと」で記録）':''):p.type==='noun'?STATD[p.stat]+'を変える':p.math?'今の値 x を札の式のとおりに変える（x は対応するもの〔名詞〕の現在値）':`今の値 x を「${p.expr}」にする（x は対応するもの〔名詞〕の現在値）`;const d=/^この定積分の値（およそ [\d.]+）を掛ける$/.test(p.desc||'')?'この定積分の値を掛ける':p.desc;return d?m+'。'+d:m}
+function meaning(p){const m=p.type==='adj'?`1枚目なら「${WHO1[p.who]}〜したとき」、3枚目なら「${WHO3L[p.who]||WHO3[p.who]}の〜を」`:p.type==='act'?`「〜が${ON[p.on]}とき」`+(MANUAL.includes(p.on)?'（部屋主が「できごと」で記録）':''):p.type==='noun'?STATD[p.stat]+'を変える':p.math?'今の値 x を札の式のとおりに変える（x は対応するもの〔名詞〕の現在値）':p.hide?'今の値 x を札に書かれたとおりに変える（x は対応するもの〔名詞〕の現在値）':`今の値 x を「${p.expr}」にする（x は対応するもの〔名詞〕の現在値）`;const d=/^この定積分の値（およそ [\d.]+）を掛ける$/.test(p.desc||'')?'この定積分の値を掛ける':p.desc;return d?m+'。'+d:m}
 function standings(n){const sc=range(n).map(i=>G.P[i].score),hi=Math.max(...sc),lo=Math.min(...sc);return{hi,lo,top:range(n).filter(i=>sc[i]===hi),bottom:range(n).filter(i=>sc[i]===lo)}}
 function hitActor(w,O,X,sd,n){if(w==='host')return X===-1;if(w==='aud')return X===-2;if(w==='actor')return true;if(!isP(X))return false;return w==='self'?X===O:w==='others'?X!==O:w==='top'?sd.top.includes(X):w==='bottom'?sd.bottom.includes(X):w==='next'?X===nb(O,1,n):w==='prev'?X===nb(O,-1,n):w==='both'?(X===nb(O,1,n)||X===nb(O,-1,n)):true}
 function targets(w,O,X,sd,n){const all=range(n);return w==='self'?[O]:w==='others'?(isP(X)&&X!==O?[X]:all.filter(i=>i!==O)):w==='all'?all:w==='top'?sd.top:w==='bottom'?sd.bottom:w==='next'?[nb(O,1,n)]:w==='prev'?[nb(O,-1,n)]:w==='both'?[...new Set([nb(O,1,n),nb(O,-1,n)])]:w==='random'?[Math.floor(Math.random()*n)]:w==='actor'?[X]:w==='host'?[-1]:w==='aud'?[-2]:[]}
@@ -921,7 +928,8 @@ function paintPlayer(init){
   if(!P)return;const t=$('#pTile'),c=COL[P.c],me=ME,v=V,i=me?me.i:-1;
   t.style.setProperty('--c',c[1]);t.style.setProperty('--t',c[2]);
   t.querySelector('.plate b').innerHTML=(me&&me.no?`<span class="no">${me.no}</span>`:'')+esc(P.name);
-  setRule(t,me?me.rule:[],init);setScore(t,me?me.score:'',init);
+  setRule(t,me?me.rule:[],init);
+  if(v&&v.hs&&me){const pe=t.querySelector('.pts');pe.dataset.v='';pe.textContent='？';pe.title='部屋主の設定で、自分の得点は見えません'}else{t.querySelector('.pts').title='';setScore(t,me?me.score:'',init)}
   const r=v&&i>=0?v.ord.indexOf(i):-1,o=!!v&&v.out.includes(i),lk=!!v&&v.locked.includes(i),stale=!v||Date.now()-P.lastState>20000;
   t.classList.toggle('lit',r===0);t.classList.toggle('q',r>0);t.classList.toggle('out',o||(r<0&&lk)||!me||stale);
   t.querySelector('.rank').textContent=o?'×':r>=0?r+1:lk?'休':'';
@@ -938,14 +946,14 @@ function paintPlayer(init){
     else mm.textContent=rest?(v.locked.includes(i)?'休み中のため回答できません':'ボード回答権がないため回答できません'):lockedT?'LOCKしました。部屋主の判定を待っています':i===B.by?'あなたが押しました！ 答えを入れて LOCK':B.by<0?'ボード回答です。全員、答えを入れて LOCK':`${pn(B.by)} が押しました。答えを入れて LOCK`;
   }else pb.classList.add('hide');
   t.querySelector('.st').innerHTML=B&&me?(B.done?'結果発表':i===B.by?'<span class="res-ok">あなたが押しました</span>':'ボード回答中（ボタンは押せません）'):!P.conn?'サーバーに接続しています…':!v?'部屋主を探しています…':stale?'部屋主と通信できていません':!me?'参加しています…':r===0?'<span class="res-ok">あなたに解答権！</span>':r>0?`${r+1}番目に押しました（${first} が解答中）`:o?'お手つき。次の問題を待ちましょう':lk?'休み中（この問題は押せません）':P.bq===v.q?'押しました…':v.ord.length?`${first} が解答中。まだ押せます`:'押せます';
-  $('#others').innerHTML=`<div class="oinfo">部屋<b>${esc(P.code)}</b>${v?(v.secret?'秘密モード':'公開モード'):''}</div>`+(v?[...v.ps.keys()].sort((a,b)=>v.ps[a].no-v.ps[b].no||a-b).map(k=>{const p=v.ps[k];if(k===i)return'';const cc=COL[p.c],rr=v.ord.indexOf(k),oo=v.out.includes(k);const ob=B&&B.done?(B.res||[]).find(x=>x.i===k):null,olk=B&&!B.done&&B.lk.includes(k);
+  $('#others').innerHTML=`<div class="oinfo">部屋<b>${esc(P.code)}</b>${v?(v.secret?'秘密モード':'公開モード')+(v.hs?'・自分の得点は非表示':''):''}</div>`+(v?[...v.ps.keys()].sort((a,b)=>v.ps[a].no-v.ps[b].no||a-b).map(k=>{const p=v.ps[k];if(k===i)return'';const cc=COL[p.c],rr=v.ord.indexOf(k),oo=v.out.includes(k);const ob=B&&B.done?(B.res||[]).find(x=>x.i===k):null,olk=B&&!B.done&&B.lk.includes(k);
     return `<div class="oc${rr===0?' lit':''}${p.on?'':' off'}" style="--c:${cc[1]};--t:${cc[2]}">${ob?`<div class="oa"><span class="${ob.ok?'mk-ok':'mk-ng'}">${ob.ok?'○':'×'}</span> ${esc(ob.t||'（無回答）')}</div>`:''}${olk?'<div class="bdg"><span>LOCK済み</span></div>':''}<div class="hn">${rr>=0?`<span class="rk">${rr+1}</span>`:oo?'<span class="rk">×</span>':''}<b><span class="no">${p.no}</span>${esc(p.n)}</b><span class="pts">${fmtNum(p.s)}</span></div>${p.r?`<div class="rl">${p.r.map(chip).join('')}</div>`:''}${p.g||(p.d||0)>0||p.rs||p.nn||p.hp||p.xm?`<div class="bdg">${p.g?'<span>ガチャ中</span>':''}${p.nn?`<span>ノニ ${fmtNum(p.nn)}</span>`:''}${p.hp?`<span>嬉しい度 ${fmtNum(p.hp)}</span>`:''}${p.xm?`<span>クリスマスの飾り ${fmtNum(p.xm)}</span>`:''}${!v.secret&&p.d?`<span>ガチャ ${p.d}</span>`:''}${!v.secret&&p.rs?`<span>休み ${p.rs}</span>`:''}</div>`:''}</div>`}).join(''):'');
 }
 function renderBar(){
   let q,ord,lst,eff,name,color,gw='',idle;
   if(mode==='player'){
     if(!V){bar.innerHTML=`<span class="msg">部屋に接続しています…</span>`;return}
-    q=V.q;ord=V.ord;lst=V.last;eff=V.eff;name=pn;color=pc;idle='早押しで解答。正解するとガチャでルールを改変';
+    q=V.q;ord=V.ord;lst=V.last;eff=V.hs&&ME?V.eff.filter(e=>!(e.T===ME.i&&e.stat==='score')):V.eff;name=pn;color=pc;idle='早押しで解答。正解するとガチャでルールを改変';
     if(ME&&hasGacha(ME)&&!gs)gw=`<button class="gw" data-gw="me">ガチャ ${ME.pend?'選択中':drawCount(ME)+'回'}</button>`;
   }else if(playing()){
     q=G.q;ord=G.ord;lst=last;eff=EFF;name=nm;color=cl;
@@ -1092,7 +1100,7 @@ async function startHost(resume){
   let kp;try{kp=s&&s.jwk&&s.pub?await loadPair(s):await newPair()}catch(e){lobbyErr='暗号の準備に失敗しました。';show();return}
   const code=s&&/^\d{6}$/.test(s.code)?s.code:S.broker+String(Math.floor(Math.random()*1e5)).padStart(5,'0');
   if(code[0]==='9'&&!/^wss?:\/\//.test(S.url)){lobbyErr='「接続先サーバー」の URL を入れてください。';show();return}
-  H={code,secret:s?!!s.secret:lobSecret,priv:kp.priv,jwk:kp.jwk,pub:kp.pub,keys:new Map(),seen:new Map(),ver:new Map(),chg:new Map(),ev:s?+s.ev||0:0,conn:false,chain:Promise.resolve(),live:new Set()};
+  H={code,secret:s?!!s.secret:lobSecret,hide:s?s.hide!==false:lobHide,priv:kp.priv,jwk:kp.jwk,pub:kp.pub,keys:new Map(),seen:new Map(),ver:new Map(),chg:new Map(),ev:s?+s.ev||0:0,conn:false,chain:Promise.resolve(),live:new Set()};
   G=(s&&loadG(s.g,true))||Object.assign(newGame(true),{fmt:lobFmt});G.ord=[];G.out=[];G.pressed=[];if(G.board&&!G.board.done&&G.board.by>=0)G.ord=[G.board.by];
   for(const p of G.P){try{H.keys.set(p.pid,await derive(H.priv,p.pub))}catch(e){}}
   mode='host';hist=[];last=null;EFF=[];lobbyErr='';try{sessionStorage.setItem('kaihen.hosting','1')}catch(e){}
@@ -1127,7 +1135,7 @@ async function hostMsg(t,txt){
 }
 function sync(){
   if(mode!=='host'||!MQ||!H)return;
-  const pubs={t:'st',v:1,hp:H.pub,secret:H.secret,q:G.q,ord:G.ord,out:G.out,locked:G.locked,last:last&&!last.board?{ok:last.ok,i:last.i}:null,fmt:G.fmt,board:G.board?{by:G.board.by,lk:range(G.P.length).filter(k=>G.board.a[k]!=null),done:G.board.done,res:G.board.done?range(G.P.length).filter(k=>G.board.a[k]!=null||k===G.board.by||(G.board.nx||[]).includes(k)).map(k=>[k,G.board.a[k]||'',G.board.a[k]!=null&&G.board.j[k]===true,(G.board.nx||[]).includes(k)?1:0]):null}:null,
+  const pubs={t:'st',v:1,hp:H.pub,secret:H.secret,hs:H.hide?1:0,q:G.q,ord:G.ord,out:G.out,locked:G.locked,last:last&&!last.board?{ok:last.ok,i:last.i}:null,fmt:G.fmt,board:G.board?{by:G.board.by,lk:range(G.P.length).filter(k=>G.board.a[k]!=null),done:G.board.done,res:G.board.done?range(G.P.length).filter(k=>G.board.a[k]!=null||k===G.board.by||(G.board.nx||[]).includes(k)).map(k=>[k,G.board.a[k]||'',G.board.a[k]!=null&&G.board.j[k]===true,(G.board.nx||[]).includes(k)?1:0]):null}:null,
     eff:(H.secret?EFF.filter(e=>e.stat==='score'):EFF).filter(e=>e.from!==e.to).slice(0,12),
     ps:G.P.map(p=>{const o={n:p.nm,no:p.no,c:p.c,s:p.score,nn:p.noni,hp:p.happy,xm:p.xmas,on:online(p.pid)?1:0,g:p.pend?1:0};if(!H.secret){o.r=p.rule.map(x=>x.math?[x.type,x.label,x.math]:[x.type,x.label]);o.d=drawCount(p);o.rs=p.rest}return o}),xs:[G.hx,G.ax].map(e=>({score:e.score,noni:e.noni,happy:e.happy,xmas:e.xmas})),ts:Date.now()};
   MQ.pub(topic(H.code,'s'),JSON.stringify(pubs),true);
@@ -1155,7 +1163,7 @@ function normV(m){
   const ps=(Array.isArray(m.ps)?m.ps:[]).slice(0,MAXP).map(p=>{p=p||{};return{n:clean(p.n)||'?',no:+p.no>0?+p.no|0:0,c:+p.c>=0&&+p.c<6?+p.c|0:0,s:clampS('score',p.s),nn:clampS('noni',p.nn),hp:clampS('happy',p.hp),xm:clampS('xmas',p.xm),on:!!p.on,g:!!p.g,
     r:Array.isArray(p.r)&&p.r.length===5&&p.r.every(x=>Array.isArray(x)&&has(TY,x[0]))?p.r.map(x=>Object.assign({type:x[0],label:clean(x[1],20)},typeof x[2]==='string'?{math:x[2].slice(0,400)}:{})):null,d:clampS('draws',p.d),rs:clampS('rest',p.rs)}});
   const n=ps.length;
-  return{q:+m.q||1,secret:!!m.secret,fmt:m.fmt==='board'?'board':'normal',board:normVB(m.board,n),hp:typeof m.hp==='string'?m.hp.slice(0,200):'',ord:ints(m.ord,n),out:ints(m.out,n),locked:ints(m.locked,n),
+  return{q:+m.q||1,secret:!!m.secret,hs:!!m.hs,fmt:m.fmt==='board'?'board':'normal',board:normVB(m.board,n),hp:typeof m.hp==='string'?m.hp.slice(0,200):'',ord:ints(m.ord,n),out:ints(m.out,n),locked:ints(m.locked,n),
     last:m.last&&Number.isInteger(m.last.i)&&m.last.i>=0&&m.last.i<n?{ok:!!m.last.ok,i:m.last.i}:null,
     eff:(Array.isArray(m.eff)?m.eff:[]).slice(0,12).filter(e=>e&&Number.isInteger(e.T)&&e.T>=-2&&e.T<n&&has(STAT,e.stat)).map(e=>({T:e.T,stat:e.stat,from:clampS(e.stat,e.from),to:clampS(e.stat,e.to)})),xs:Array.isArray(m.xs)&&m.xs.length===2?m.xs.map(normEnt):null,ps};
 }
@@ -1230,7 +1238,7 @@ function lobbyNote(){
   el.textContent=IN_CLAUDE?'claude.ai の画面では外部と通信できないため、このモードはファイルを自分のサイト（https）に置いたときに使えます。':!NET_OK?'このページは https で開いてください（暗号化に必要です）。':lobbyErr||'部屋主が1台、プレイヤーは各自のスマホで参加します。ログインは不要です。';
   $$('#hostNew,#joinBtn,#hostResume').forEach(b=>b.disabled=!NET_OK);
   const sv=st.get('host',null);$('#hostResume').hidden=!(sv&&sv.code);if(sv&&sv.code)$('#hostResume span').textContent=sv.code;
-  setSeg('#lSecret',lobSecret?1:0);setSeg('#lFmt',lobFmt);$('#lSecretHint').textContent=lobSecret?'秘密：プレイヤーには自分のルールと全員の得点だけが見えます。誰が何を引いて、ルールがどう変わったかは部屋主だけが見られます。':'公開：全員が全員のルールを見られます。';
+  setSeg('#lSecret',lobSecret?1:0);setSeg('#lHide',lobHide?1:0);setSeg('#lFmt',lobFmt);$('#lSecretHint').textContent=lobSecret?'秘密：プレイヤーには自分のルールと全員の得点だけが見えます。誰が何を引いて、ルールがどう変わったかは部屋主だけが見られます。':'公開：全員が全員のルールを見られます。';
   setSeg('#lBroker',S.broker);$('#lUrl').value=S.url;$('#lUrl').classList.toggle('hide',S.broker!=='9');
 }
 
@@ -1273,7 +1281,7 @@ function renderSheet(){
   $('#sNew').classList.toggle('hide',!playing());$('#sBase').classList.toggle('hide',!playing());if(playing())renderBase();$('#sAll').value='';$('#sLeaveRow').classList.toggle('hide',mode!=='player');
   $('#sN').innerHTML=[2,3,4,5,6].map(n=>`<button data-v="${n}" aria-pressed="${S.cnt===n}">${n}人</button>`).join('');
   $('#sNames').innerHTML=range(S.cnt).map(i=>`<div class="nmrow" style="--c:${COL[i][1]}"><i></i><input data-i="${i}" maxlength="12" value="${esc(S.names[i])}" aria-label="${i+1}人目の名前"><kbd>${KEYS[i].toUpperCase()}</kbd><button type="button" class="link" data-ind="${i}">${hasBo(G.P[i])?'個別設定中':'個別'}</button></div>`).join('');
-  setSeg('#sSnd',S.sound?1:0);if(H){setSeg('#sSecret',H.secret?1:0);setSeg('#sFmt',G.fmt)}$('#sFull').hidden=!document.fullscreenEnabled;
+  setSeg('#sSnd',S.sound?1:0);if(H){setSeg('#sSecret',H.secret?1:0);setSeg('#sHide',H.hide?1:0);setSeg('#sFmt',G.fmt)}$('#sFull').hidden=!document.fullscreenEnabled;
 }
 const blur=()=>{const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur()};
 const openS=id=>{$(id).classList.remove('hide')},closeS=id=>{$(id).classList.add('hide');blur()};
@@ -1357,7 +1365,7 @@ const PY=[
 function renderDocs(){
   $('#exJson').textContent=JSON.stringify({name:'自作ガチャ',pullsOnCorrect:1,partsPerPull:2,start:['self','correct','self','score','plus1'],parts:['self','correct','score','plus1','d6'].map(id=>DEF.parts.find(p=>p.id===id))},null,2);
   $('#exPy').textContent=PY;
-  const F=[['name','ガチャの名前（30文字まで）'],['pullsOnCorrect','正解でもらえるガチャの回数。0〜5、省略すると 1'],['partsPerPull','1回のガチャで同時に出るパーツの数。1〜4、省略すると 2'],['start','最初のルールにするパーツの id を5つ。省略すると「自分の 正解で 自分の 得点 ＋1」'],['parts','パーツの一覧（下の項目を持つ { } を並べる）'],['parts[].type','形容詞・行動・名詞・変数（adj / act / noun / var でも可）'],['parts[].label','札に書く言葉（20文字まで）'],['parts[].weight','出やすさ。大きいほど出やすく、0 は出ない。省略すると 1'],['parts[].id','見分けるための名前（start で使う）。省略可'],['parts[].who / on / stat / expr','種類ごとの意味（下の表）。形容詞は who、行動は on、名詞は stat、変数は expr'],['parts[].desc','カードに出す説明（任意）'],['parts[].math','（任意）札を数式で表示したいときの書き方。LaTeX の一部が使えます：\\frac{分子}{分母}、x^{2}、a_{1}、\\int_{下}^{上}、\\sum、\\sqrt{x}、\\pi などのギリシャ文字、\\sin \\cos \\log、\\times、\\{ \\}、\\,（すき間）。表示だけで、計算は expr で行います'],['parts[].rarity','N / R / SR / SSR（省略すると確率から自動）']];
+  const F=[['name','ガチャの名前（30文字まで）'],['pullsOnCorrect','正解でもらえるガチャの回数。0〜5、省略すると 1'],['partsPerPull','1回のガチャで同時に出るパーツの数。1〜4、省略すると 2'],['start','最初のルールにするパーツの id を5つ。省略すると「自分の 正解で 自分の 得点 ＋1」'],['parts','パーツの一覧（下の項目を持つ { } を並べる）'],['parts[].type','形容詞・行動・名詞・変数（adj / act / noun / var でも可）'],['parts[].label','札に書く言葉（20文字まで）'],['parts[].weight','出やすさ。大きいほど出やすく、0 は出ない。省略すると 1'],['parts[].id','見分けるための名前（start で使う）。省略可'],['parts[].who / on / stat / expr','種類ごとの意味（下の表）。形容詞は who、行動は on、名詞は stat、変数は expr'],['parts[].desc','カードに出す説明（任意）'],['parts[].hide','（任意・変数だけ）true にすると、カードや一覧の説明に expr の式を出しません。答えの数字を伏せたいときに使います'],['parts[].math','（任意）札を数式で表示したいときの書き方。LaTeX の一部が使えます：\\frac{分子}{分母}、x^{2}、a_{1}、\\int_{下}^{上}、\\sum、\\sqrt{x}、\\pi などのギリシャ文字、\\sin \\cos \\log、\\times、\\{ \\}、\\,（すき間）。表示だけで、計算は expr で行います'],['parts[].rarity','N / R / SR / SSR（省略すると確率から自動）']];
   $('#dFields tbody').innerHTML=F.map(r=>`<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td></tr>`).join('');
   $('#dWho tbody').innerHTML=Object.keys(WHO1).map(k=>`<tr><td><code>${k}</code></td><td>${esc(WHO1[k])}〜したとき</td><td>${esc(WHO3L[k]||WHO3[k])}の〜を</td></tr>`).join('');
   $('#dOn tbody').innerHTML=Object.keys(ON).map(k=>`<tr><td><code>${k}</code></td><td>${esc(ON[k])}とき</td></tr>`).join('');
@@ -1429,6 +1437,7 @@ $('#sNames').addEventListener('input',e=>{const i=+e.target.dataset.i;S.names[i]
 $('#sSnd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.sound=b.dataset.v==='1';saveS();setSeg('#sSnd',S.sound?1:0);if(S.sound)SFX.tap()});
 const setSecret=v=>{if(!H)return;H.secret=v;setSeg('#sSecret',v?1:0);addLog(v?'秘密モードにした':'公開モードにした');changed()};
 $('#sSecret').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSecret(b.dataset.v==='1')});
+$('#sHide').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!H)return;const v=b.dataset.v==='1';if(H.hide===v)return;H.hide=v;setSeg('#sHide',v?1:0);addLog(v?'プレイヤーに自分の得点を見せない設定にした':'プレイヤーに自分の得点を見せる設定にした');changed()});
 $('#hSecret').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSecret(b.dataset.v==='1')});
 $('#sNew').onclick=()=>{if(!playing())return;snap();if(mode==='host'){G.q=1;G.ord=[];G.out=[];G.pressed=[];G.locked=[];G.board=null;G.hx=newEnt();G.ax=newEnt();G.P.forEach(p=>{Object.assign(p,newEnt());p.rule=startRule();p.pend=null;p.tix=[]})}else{const b=G.base,bos=G.P.map(p=>p.bo);G=LG=newGame(false,b);G.P.forEach((p,k)=>p.bo=bos[k])}last=null;EFF=[];addLog('新しいゲーム');closeS('#sheet');if(mode==='local')drawTiles();changed()};
 $('#sFull').onclick=()=>{try{const p=document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
@@ -1436,6 +1445,7 @@ $('#sLeave').onclick=()=>{closeS('#sheet');leaveNet()};
 $('#hClose').onclick=()=>{leaveHost(true);mode='lobby';show()};
 $('#hLink').onclick=()=>{if(!H)return;const url=location.href.split('#')[0]+'#join='+H.code;try{navigator.clipboard.writeText(url).then(()=>toast('コピーしました：'+url),()=>toast(url))}catch(e){toast(url)}};
 $('#lSecret').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lobSecret=b.dataset.v==='1';lobbyNote()});
+$('#lHide').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lobHide=b.dataset.v==='1';lobbyNote()});
 $('#lBroker').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.broker=b.dataset.v;saveS();lobbyNote()});
 $('#lUrl').addEventListener('input',e=>{S.url=e.target.value.trim().slice(0,200);saveS()});
 $('#jCol').innerHTML=COL.map((c,i)=>`<button type="button" data-v="${i}" style="--c:${c[1]}" aria-label="${c[0]}" aria-pressed="false"></button>`).join('');
